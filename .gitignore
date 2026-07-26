@@ -14,6 +14,3 @@ db.sqlite3
 nf_manager/tests
 
 .vscode
-
-rps_builder.py
-client.py
