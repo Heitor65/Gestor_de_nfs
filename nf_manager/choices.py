@@ -31,8 +31,5 @@ class UFChoices(models.TextChoices):
 
 class StatusChoices(models.TextChoices):
     PENDENTE = "pendente", "Pendente"
-    APROVADA = "aprovada", "Aprovada"
     EMITIDO = "emitido", "Emitido"
-    CANCELADA = "cancelada", "Cancelada"
     SUBSTITUIDA = "substituida", "Substituída"
-    RECURSADA = "recursada", "Recursada"
