@@ -1,6 +1,6 @@
 from django.contrib import admin
 from django.urls import path
-from .models import Nf, Empresa, Contato
+from .models import Nf, Orcamento, Empresa, Contato
 from .views import exportar_notas_mes
 
 
@@ -18,16 +18,13 @@ class NfAdmin(admin.ModelAdmin):
     list_editable = ('status',)
     fieldsets = (
         ('Informações da NFSe', {
-            'fields': ('empresa', 'op', 'codigo_verificacao', 'numero_nfse')
+            'fields': ('empresa', 'op')
         }),
         ('Endereço', {
             'fields': ('cep', 'uf', 'cidade', 'bairro', 'logradouro', 'numero', 'complemento')
         }),
-        ('Serviço e Status', {
-            'fields': ('servico', 'valor', 'status')
-        }),
         (None, {
-            'fields': ('descricao', 'data_emissao_nfse')
+            'fields': ('orcamento', 'status', 'nota_substituta')
         }),
     )
     actions = [aprovar_nfs]
@@ -38,6 +35,11 @@ class NfAdmin(admin.ModelAdmin):
             path('exportar/', self.admin_site.admin_view(exportar_notas_mes), name='nf_exportar'),
         ]
         return urls_novas + urls_originais
+
+@admin.register(Orcamento)
+class OrcamentoAdmin(admin.ModelAdmin):
+    list_display = ('id', 'valor', 'descricao')
+    search_fields = ('id', 'valor', 'descricao')
 
 
 @admin.register(Empresa)
