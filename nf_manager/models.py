@@ -4,8 +4,7 @@ from .choices import UFChoices, StatusChoices
 
 
 class Nf(models.Model):
-    empresa = models.ForeignKey("Empresa", on_delete=models.RESTRICT, related_name="nfs")
-    orcamento = models.OneToOneField("Orcamento", on_delete=models.RESTRICT, related_name="nf")
+    orcamento = models.OneToOneField("Orcamento", on_delete=models.RESTRICT, related_name="nf", default=None, blank=True, null=True)
     op = models.CharField("Ordem de Produção (OP)", max_length=4, default="", validators=[_validate_op])
     cep = models.CharField("CEP", max_length=8, default="", blank=True, null=True) #validators=[_validate_cep]
     uf = models.CharField("UF", max_length=2, default="RJ", choices=UFChoices.choices)
@@ -37,6 +36,7 @@ class Nf(models.Model):
 
 
 class Orcamento(models.Model):
+    empresa = models.ForeignKey("Empresa", on_delete=models.RESTRICT)
     valor = models.DecimalField("Valor", max_digits=8, decimal_places=2)
     servico = models.CharField("Serviço", max_length=100, default="")
     descricao = models.TextField("Descrição (Opcional)", blank=True, null=True)
@@ -51,13 +51,4 @@ class Contato(models.Model):
     nome = models.CharField("Pessoa de Contato", max_length=100, blank=True, null=True)
     numero_contato = models.CharField("Número de Contato", max_length=20, blank=True, null=True, validators=[_validate_phone])
     email_contato = models.EmailField("Email de Contato", blank=True, null=True, validators=[_validate_email])
-    empresa = models.ForeignKey(Empresa, on_delete=models.SET_DEFAULT, default="Sem empresa", related_name="contatos")
-
-class HistoricoAlteracao(models.Model):
-    nf = models.ForeignKey(Nf, on_delete=models.DO_NOTHING, related_name="historico_alteracoes")
-    data_hora = models.DateTimeField(auto_now_add=True)
-    usuario = models.CharField("Usuário", max_length=100, default="")
-    campo_alterado = models.CharField("Campo Alterado", max_length=100, default="")
-    valor_anterior = models.TextField("Valor Anterior", blank=True, null=True)
-    valor_novo = models.TextField("Valor Novo", blank=True, null=True)
-    justificativa = models.TextField("Descrição da Alteração", blank=True, null=True)
+    empresa = models.ManyToManyField("Empresa", on_delete=models.SET_DEFAULT, default="Sem empresa", related_name="contatos", blank=True)

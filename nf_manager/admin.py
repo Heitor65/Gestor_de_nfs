@@ -13,18 +13,18 @@ def aprovar_nfs(modeladmin, request, queryset):
 @admin.register(Nf)
 class NfAdmin(admin.ModelAdmin):
     list_filter = ('status',)
-    list_display = ('op', 'empresa__razao_social', 'servico', 'status', 'data_emissao_nfse')
+    list_display = ('op', 'empresa__razao_social', 'status',)
     search_fields = ('op', 'empresa__razao_social', 'empresa__cnpj')
     list_editable = ('status',)
     fieldsets = (
         ('Informações da NFSe', {
-            'fields': ('empresa', 'op')
+            'fields': ('op', 'orcamento')
         }),
         ('Endereço', {
             'fields': ('cep', 'uf', 'cidade', 'bairro', 'logradouro', 'numero', 'complemento')
         }),
         (None, {
-            'fields': ('orcamento', 'status', 'nota_substituta')
+            'fields': ('status', 'nota_substituta')
         }),
     )
     actions = [aprovar_nfs]
@@ -38,8 +38,8 @@ class NfAdmin(admin.ModelAdmin):
 
 @admin.register(Orcamento)
 class OrcamentoAdmin(admin.ModelAdmin):
-    list_display = ('id', 'valor', 'descricao')
-    search_fields = ('id', 'valor', 'descricao')
+    list_display = ('id', 'empresa', 'valor', 'descricao')
+    search_fields = ('id', 'empresa', 'valor', 'descricao')
 
 
 @admin.register(Empresa)
